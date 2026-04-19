@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "E5i598_ookpGhELSA0VQj"
+uri = "file://artifacts/viasetu/assets/images/icon.png"
+type = "image"
+title = "viasetu app icon"

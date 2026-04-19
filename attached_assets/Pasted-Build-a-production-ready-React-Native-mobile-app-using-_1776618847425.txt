@@ -1,0 +1,137 @@
+Build a production-ready React Native mobile app using Expo.
+
+App Name: ViaSetu
+
+Purpose:
+ViaSetu is a multi-courier shipping aggregator app where users can compare courier services, get AI-based delivery estimates, book shipments, make payments, and track orders.
+
+Tech Stack:
+- React Native with Expo (latest)
+- TypeScript
+- Expo Router
+- NativeWind (Tailwind CSS for React Native)
+- Zustand (state management)
+- Backend: Supabase (Database + Auth + Edge Functions)
+- Payment: Razorpay
+- API integrations ready for Prayog + Shadowfax
+
+--------------------------------------
+
+SUPABASE INTEGRATION (IMPORTANT)
+
+Use Supabase as the primary backend.
+
+1. Authentication:
+- Use Supabase Auth OR custom OTP flow (as per backend)
+- Prefer phone OTP login
+- Store session securely using Supabase client
+- Maintain user session across app reload
+
+2. Database Tables (create structure):
+- profiles (user_id, name, phone, email)
+- bookings (id, user_id, courier, price, status, payment_id)
+- saved_addresses (id, user_id, address, city, pincode)
+- shipment_history (id, booking_id, status, timestamp)
+
+3. API Integration:
+- Create a Supabase client file:
+  /services/supabaseClient.ts
+
+- Use environment variables:
+  EXPO_PUBLIC_SUPABASE_URL
+  EXPO_PUBLIC_SUPABASE_ANON_KEY
+
+- All secure operations (payments, booking creation) should go through Supabase Edge Functions
+
+--------------------------------------
+
+APP FEATURES
+
+1. Auth Flow:
+- Phone input screen
+- OTP verification screen
+- Auto-login if session exists
+
+2. Home Screen:
+- Buttons:
+  - Book Shipment
+  - Track Order
+  - Order History
+
+3. Booking Flow:
+- Multi-step form:
+  1. Pincode input
+  2. Package details
+  3. Address form
+  4. Courier options (mock or API)
+  5. Select courier
+  6. Review + confirm
+
+4. Courier Listing:
+- Cards with:
+  - Price
+  - ETA
+  - Rating
+  - “Recommended” tag
+
+5. Payment:
+- Integrate Razorpay
+- Handle success & failure
+- Store payment_id in Supabase
+
+6. Tracking:
+- Input AWB
+- Show tracking timeline (mock or API)
+
+7. History:
+- Fetch bookings from Supabase
+- Show list + detail screen
+
+8. Profile:
+- Show user info
+- Saved addresses
+- Logout
+
+--------------------------------------
+
+ARCHITECTURE
+
+Folder Structure:
+- /app (routes)
+- /components (UI)
+- /features (business logic)
+- /services (API & Supabase)
+- /store (Zustand)
+- /hooks
+
+--------------------------------------
+
+UI REQUIREMENTS
+
+- Modern UI inspired by 21st.dev
+- Clean cards, rounded edges
+- Smooth animations
+- Dark/Light mode
+- Skeleton loaders
+- Empty states
+
+--------------------------------------
+
+EXTRA REQUIREMENTS
+
+- Use reusable components:
+  Button, Input, Card, Loader, Modal
+- Add error handling for API failures
+- Add loading states everywhere
+- Use mock data where APIs are not available
+- Write clean, production-ready code
+
+--------------------------------------
+
+OUTPUT
+
+- Full working Expo project
+- All screens implemented
+- Supabase fully integrated
+- Ready to run with:
+  npx expo start
